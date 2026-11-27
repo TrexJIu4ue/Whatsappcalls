@@ -1,0 +1,1 @@
+{ global: Java_kz_pronovation_capture_review_*; local: *; };

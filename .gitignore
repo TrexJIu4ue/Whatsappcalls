@@ -1,0 +1,22 @@
+# Gradle and Android Studio
+.gradle/
+.kotlin/
+.idea/
+*.iml
+**/build/
+local.properties
+.externalNativeBuild/
+.cxx/
+
+# Generated packages and local signing material
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+.env
+
+# Local recordings and operating system files
+*.wav
+.DS_Store
+Thumbs.db
