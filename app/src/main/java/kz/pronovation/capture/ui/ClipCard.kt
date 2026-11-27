@@ -17,7 +17,6 @@ import kz.pronovation.capture.storage.Clip
 import kz.pronovation.capture.storage.WavePreview
 import java.io.File
 import java.io.IOException
-import java.util.Locale
 
 private val automaticTitle = Regex("""WhatsApp · \d{2}\.\d{2}\.\d{4} \d{2}:\d{2}:\d{2}""")
 
@@ -48,8 +47,7 @@ private val automaticTitle = Regex("""WhatsApp · \d{2}\.\d{2}\.\d{4} \d{2}:\d{2
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
             ClipWave(file, Modifier.weight(1f).height(24.dp))
-            val seconds = clip.durationMs / 1000
-            Text(String.format(Locale.ROOT, "%d:%02d", seconds / 60, seconds % 60), style = technical)
+            Text(RecordingDuration.format(clip.durationMs), style = technical)
         }
         if (clip.interrupted) Text("Прерванная запись", style = studioType.bodySmall, color = c.onSurfaceVariant)
         if (clip.leftPeak == 0 || clip.rightPeak == 0)
