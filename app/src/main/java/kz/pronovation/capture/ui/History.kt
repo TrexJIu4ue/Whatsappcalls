@@ -73,7 +73,10 @@ import java.util.TimeZone
         val format = SimpleDateFormat("dd.MM.yyyy · HH:mm", locale).apply { timeZone = zone }
         clips.associate { it.id to format.format(Date(it.created)) }
     }
-    val visible = clips.filter { it.title.contains(query, true) || dates.getValue(it.id).contains(query, true) }
+    val search = remember(query) { RecordingSearch(query) }
+    val visible = remember(clips, dates, search) {
+        clips.filter { search.matches(it.title, dates.getValue(it.id)) }
+    }
     LazyColumn(modifier, verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(vertical = 18.dp)) {
         item {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { StudioBrand(); Heading("Записи") }
@@ -83,8 +86,8 @@ import java.util.TimeZone
                 leadingIcon = { StudioIcon(R.drawable.studio_search) }, shape = MaterialTheme.shapes.large,
                 singleLine = true, modifier = Modifier.fillMaxWidth())
         }
-        if (visible.isEmpty()) item { Text(if (query.isBlank()) "Записей пока нет" else "Совпадений нет") }
-        if (clips.none { it.id.endsWith("_demo") } && query.isBlank()) item {
+        if (visible.isEmpty()) item { Text(if (search.isEmpty()) "Записей пока нет" else "Совпадений нет") }
+        if (clips.none { it.id.endsWith("_demo") } && search.isEmpty()) item {
             OutlinedButton(onClick = { scope.launch {
                 runCatching { withContext(Dispatchers.IO) { app.recovery.await(); library.demo() } }
                     .onSuccess { reviewId = it }.onFailure { error("Не удалось открыть демозвонок") }
